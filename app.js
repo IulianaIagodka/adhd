@@ -73,6 +73,7 @@ const els = {
 };
 
 let current = 0;
+let locked = false;
 const answers = Array(QUESTIONS.length).fill(null);
 
 function showScreen(name) {
@@ -90,6 +91,7 @@ function showScreen(name) {
 }
 
 function renderQuestion() {
+  locked = false;
   const total = QUESTIONS.length;
   const pct = (current / total) * 100;
 
@@ -112,11 +114,15 @@ function renderQuestion() {
 }
 
 function selectAnswer(optionIndex) {
+  if (locked) return;
+  locked = true;
+
   answers[current] = optionIndex;
 
   const buttons = els.answers.querySelectorAll(".answer");
   buttons.forEach((btn, i) => {
     btn.classList.toggle("answer--selected", i === optionIndex);
+    btn.disabled = true;
   });
 
   window.setTimeout(() => {
@@ -162,6 +168,7 @@ function finish() {
 
 function start() {
   current = 0;
+  locked = false;
   answers.fill(null);
   showScreen("quiz");
   renderQuestion();
@@ -169,6 +176,7 @@ function start() {
 
 function restart() {
   current = 0;
+  locked = false;
   answers.fill(null);
   showScreen("intro");
 }

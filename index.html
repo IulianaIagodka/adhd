@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Шкала РДУГ — самооцінка</title>
+  <meta name="description" content="Шкала діагностики синдрому дефіциту уваги з гіперактивністю. Пройдіть тест і отримайте результат." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- Intro -->
+    <section id="screen-intro" class="screen screen--active" aria-labelledby="brand-title">
+      <p class="eyebrow">Самооцінка · 18 запитань</p>
+      <h1 id="brand-title" class="brand">Шкала РДУГ</h1>
+      <p class="lead">
+        Шкала діагностики синдрому дефіциту уваги з гіперактивністю.
+        Відповідайте чесно — отримаєте орієнтовний результат за кілька хвилин.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn btn--primary" id="btn-start">Почати тест</button>
+      </div>
+      <p class="disclaimer">Це не медичний діагноз. Результат допомагає краще зрозуміти себе.</p>
+    </section>
+
+    <!-- Quiz -->
+    <section id="screen-quiz" class="screen" hidden aria-labelledby="question-text">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress__track">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+        <span class="progress__label" id="progress-label">1 / 18</span>
+      </div>
+
+      <h2 class="question" id="question-text"></h2>
+
+      <div class="answers" id="answers" role="group" aria-labelledby="question-text"></div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn--ghost" id="btn-back" disabled>Назад</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="screen-result" class="screen" hidden aria-labelledby="result-title">
+      <p class="eyebrow" id="result-eyebrow">Ваш результат</p>
+      <h2 id="result-title" class="result-title"></h2>
+      <div class="score-block">
+        <span class="score-block__value" id="score-value">0</span>
+        <span class="score-block__max">з 72 балів</span>
+      </div>
+      <p class="result-desc" id="result-desc"></p>
+      <div class="scale" aria-hidden="true">
+        <div class="scale__segment scale__segment--low">0–17</div>
+        <div class="scale__segment scale__segment--mid">18–35</div>
+        <div class="scale__segment scale__segment--high">36+</div>
+        <div class="scale__marker" id="scale-marker"></div>
+      </div>
+      <p class="disclaimer">
+        Це скринінговий інструмент, а не діагноз. За потреби зверніться до спеціаліста.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn btn--primary" id="btn-restart">Пройти ще раз</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
